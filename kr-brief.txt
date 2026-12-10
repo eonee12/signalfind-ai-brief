@@ -1,13 +1,13 @@
 [SIGNALFIND_SOURCE]
-refreshed_at_kst: 2026-12-11T03:58:00+09:00
-refreshed_at_utc: 2026-12-10T18:58:00Z
-source_sha256: 914e8ef54fb15b7317012da20bed00154ed858ffbdcb9b2c86ccc513c1399edd
+refreshed_at_kst: 2026-12-11T05:15:00+09:00
+refreshed_at_utc: 2026-12-10T20:15:00Z
+source_sha256: af588321c03848a3422cd0dfe855d51a4e9d3300ef87fb3612b86d105a48fb88
 source_url: https://signalfind.co.kr/ai/brief-full.txt
 trigger_cron: github:schedule:brief-full-direct-sync
 
 # Signalfind AI Brief (공개판)
 
-생성 시각: 2026-12-11 03:58 KST  ← 자료를 만든 시각이다. 지금 시각과 크게 다르면 낡은 사본이다
+생성 시각: 2026-12-11 05:15 KST  ← 자료를 만든 시각이다. 지금 시각과 크게 다르면 낡은 사본이다
 기준일: 2026-12-10 · 스냅샷 슬롯 23:00 (장 마감 후 확정)
 종목·섹터 스냅샷: 2026-12-10 23:07 KST (평일 09:30·10:30·12:30·14:30·16:00·23:00 갱신)
 외부채널 최근 수집: 2026-12-10 23:53 KST (5분 폴링)
