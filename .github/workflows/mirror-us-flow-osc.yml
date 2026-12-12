@@ -75,7 +75,7 @@ jobs:
           results = {}
           for offset in range(0, len(requested), 12):
               batch = requested[offset:offset + 12]
-              query = urllib.parse.urlencode({'tickers': ','.join(batch), 'period': '6M', 'indicator': 'FLOW_OSC'})
+              query = urllib.parse.urlencode({'tickers': ','.join(batch), 'period': '3M', 'indicator': 'FLOW_OSC'})
               req = urllib.request.Request(API + '?' + query, headers={'User-Agent': 'SignalFind-Flow-OSC-Mirror/1.0', 'Accept': 'application/json'})
               with urllib.request.urlopen(req, timeout=90) as response:
                   data = json.load(response)
@@ -83,7 +83,7 @@ jobs:
                   raise SystemExit('FLOW_OSC_API_ERRORS: ' + json.dumps(data['errors'], ensure_ascii=False))
               for item in data.get('results', []):
                   ticker = item.get('ticker')
-                  chart = (item.get('flowCharts') or {}).get('6M') or {}
+                  chart = (item.get('flowCharts') or {}).get('3M') or {}
                   latest = chart.get('latest') or {}
                   if ticker not in batch or item.get('asof') != eod or chart.get('asof') != eod:
                       raise SystemExit(f'STALE_OR_UNEXPECTED_EOD ticker={ticker} api={item.get("asof")} brief={eod}')
