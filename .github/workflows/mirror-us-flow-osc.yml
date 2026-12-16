@@ -2,11 +2,12 @@ name: Mirror US Flow OSC for AI
 
 on:
   push:
+    branches: [main]
     paths:
       - .github/workflows/mirror-us-flow-osc.yml
       - us-flow-osc-request.txt
   schedule:
-    # US EOD + existing 6-hour oscillator cache; Tue-Sat 18:15 KST.
+    # US EOD shared-cache publication; existing Tue-Sat 18:15 KST schedule.
     - cron: '15 9 * * 2-6'
   workflow_dispatch:
     inputs:
@@ -75,10 +76,11 @@ jobs:
           results = {}
           for offset in range(0, len(requested), 12):
               batch = requested[offset:offset + 12]
-              query = urllib.parse.urlencode({'tickers': ','.join(batch), 'period': '3M', 'indicator': 'FLOW_OSC'})
+              query = urllib.parse.urlencode({'tickers': ','.join(batch), 'period': '3M', 'indicator': 'FLOW_OSC', 'expected_eod': eod})
               req = urllib.request.Request(API + '?' + query, headers={'User-Agent': 'SignalFind-Flow-OSC-Mirror/1.0', 'Accept': 'application/json'})
               with urllib.request.urlopen(req, timeout=90) as response:
                   data = json.load(response)
+                  print(f'FLOW_OSC_API eod={eod} cache={response.headers.get("x-signalfind-osc-cache", "unknown")}')
               if data.get('errors'):
                   raise SystemExit('FLOW_OSC_API_ERRORS: ' + json.dumps(data['errors'], ensure_ascii=False))
               for item in data.get('results', []):
