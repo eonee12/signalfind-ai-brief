@@ -1,9 +1,9 @@
 [SIGNALFIND_MIRROR]
-refreshed_at_kst: 2026-12-16T09:38:20+09:00
-refreshed_at_utc: 2026-12-16T00:38:20Z
+refreshed_at_kst: 2026-12-16T09:38:50+09:00
+refreshed_at_utc: 2026-12-16T00:38:50Z
 source_sha256: b692e358c4675dcd32351dc6d68c4e7907a37c7b3b08d1fb56281c103c1da59f
 source_url: https://signalfind.co.kr/ai/brief-full.txt
-trigger_cron: cloudflare:mirror-complete:49631947147
+trigger_cron: cloudflare:mirror-complete:49685331319
 
 # Signalfind AI Brief (공개판)
 
