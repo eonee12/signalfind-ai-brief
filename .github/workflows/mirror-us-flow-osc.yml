@@ -72,16 +72,33 @@ jobs:
               if prior.get('eod_date') == eod and prior.get('requested') == requested:
                   print(f'FLOW_OSC_UNCHANGED eod={eod}'); raise SystemExit(0)
 
-          results = {}
-          for offset in range(0, len(requested), 12):
-              batch = requested[offset:offset + 12]
-              query = urllib.parse.urlencode({'tickers': ','.join(batch), 'period': '3M', 'indicator': 'FLOW_OSC'})
+          def fetch_batch(batch):
+              query = urllib.parse.urlencode({'tickers': ','.join(batch), 'period': '3M', 'indicator': 'FLOW_OSC', 'expected_eod': eod})
               req = urllib.request.Request(API + '?' + query, headers={'User-Agent': 'SignalFind-Flow-OSC-Mirror/1.0', 'Accept': 'application/json'})
               with urllib.request.urlopen(req, timeout=90) as response:
                   data = json.load(response)
               if data.get('errors'):
                   raise SystemExit('FLOW_OSC_API_ERRORS: ' + json.dumps(data['errors'], ensure_ascii=False))
-              for item in data.get('results', []):
+              return data.get('results', [])
+
+          def is_current(item):
+              return item.get('asof') == eod and ((item.get('flowCharts') or {}).get('3M') or {}).get('asof') == eod
+
+          results = {}
+          for offset in range(0, len(requested), 12):
+              batch = requested[offset:offset + 12]
+              items = fetch_batch(batch)
+              # The legacy API caches the exact ticker batch for six hours.
+              # Retry only stale results once in smaller batches, with a distinct cache key.
+              stale = [item.get('ticker') for item in items if item.get('ticker') in batch and not is_current(item)]
+              if stale:
+                  print(f'FLOW_OSC_STALE_RETRY eod={eod} tickers={",".join(stale)}')
+                  items = [item for item in items if item.get('ticker') not in stale]
+                  size = max(1, min(6, len(batch) - 1))
+                  for retry_offset in range(0, len(stale), size):
+                      retry_batch = stale[retry_offset:retry_offset + size]
+                      items.extend(fetch_batch(retry_batch))
+              for item in items:
                   ticker = item.get('ticker')
                   chart = (item.get('flowCharts') or {}).get('3M') or {}
                   latest = chart.get('latest') or {}
