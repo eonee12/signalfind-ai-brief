@@ -1,13 +1,13 @@
 [SIGNALFIND_MIRROR]
-refreshed_at_kst: 2027-01-01T12:38:50+09:00
-refreshed_at_utc: 2027-01-01T03:38:50Z
-source_sha256: 4caac7a185e436d7f5ef099f7667bcecd5ff7d333e22f795631dcd8b268958da
+refreshed_at_kst: 2027-01-01T13:38:50+09:00
+refreshed_at_utc: 2027-01-01T04:38:50Z
+source_sha256: b4060b34c0d9c6f1c98cf826e2a951dd05ea619498371988972f2a5ae500f278
 source_url: https://signalfind.co.kr/ai/brief-full.txt
-trigger_cron: cloudflare:mirror-complete:53083369780
+trigger_cron: cloudflare:mirror-complete:53089559263
 
 # Signalfind AI Brief (공개판)
 
-생성 시각: 2027-01-01 12:38 KST  ← 자료를 만든 시각이다. 지금 시각과 크게 다르면 낡은 사본이다
+생성 시각: 2027-01-01 13:38 KST  ← 자료를 만든 시각이다. 지금 시각과 크게 다르면 낡은 사본이다
 기준일: 2026-12-30 · 스냅샷 슬롯 12:30 (장중 잠정 — 확정 종가 아님)
 종목·섹터 스냅샷: 2027-01-01 12:37 KST (평일 09:30·10:30·12:30·14:30·16:00·23:00 갱신)
 외부채널 최근 수집: 2027-01-01 12:15 KST (5분 폴링)
